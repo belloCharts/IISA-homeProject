@@ -1,0 +1,177 @@
+<h2>Candidate Table</h2>
+<h2>Total Candidates ({{ dbService.candidatesCount() }})</h2>
+
+
+<div class="layout-container">
+
+    <!-- Left: Table -->
+    <div class="table-wrapper">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Candidates List</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <!-- Filter Section-->
+                <mat-label>Filter</mat-label>
+                <input matInput (keyup)="applyFilter($event)" placeholder="Search Columns" placeholder="by name, email or age" #input />
+                <!-- <mat-form-field appearance="outline" class="filter-field">
+                    <mat-label>Filter By</mat-label>
+                    <mat-select [formControl]="select">
+                        <mat-option value="id">ID</mat-option>
+                        <mat-option value="fullName">Name</mat-option>
+                        <mat-option value="age">Age</mat-option>
+                        <mat-option value="t@ttt.com">Email</mat-option>
+                    </mat-select>
+                    <mat-sort></mat-sort>
+                </mat-form-field> -->
+
+                <!-- <mat-form-field appearance="outline" class="filter-input">
+                    <mat-label>Search</mat-label>
+                    <input matInput [(ngModel)]="filterValue" (input)="applyFilter()" placeholder="Enter search term">
+                    <mat-icon matSuffix>search</mat-icon>
+                  </mat-form-field> -->
+
+                <table mat-table [dataSource]="this.dataSource" class="candidates-table">
+
+                    <!-- ID Column -->
+                    <!-- <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef> No. </th>
+                        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+                    </ng-container> -->
+
+                    <!-- Full Name Column -->
+                    <ng-container matColumnDef="fullName">
+                        <th mat-header-cell *matHeaderCellDef> Full Name </th>
+                        <td mat-cell *matCellDef="let element"> {{element.fullName}} </td>
+                    </ng-container>
+
+                    <!-- Email Column -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef> email </th>
+                        <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+                    </ng-container>
+
+                    <!-- Phone Number Column -->
+                    <ng-container matColumnDef="phoneNumber">
+                        <th mat-header-cell *matHeaderCellDef> phoneNumber </th>
+                        <td mat-cell *matCellDef="let element"> {{element.phoneNumber}} </td>
+                    </ng-container>
+
+                    <!-- Age Column -->
+                    <ng-container matColumnDef="age">
+                        <th mat-header-cell *matHeaderCellDef> age </th>
+                        <td mat-cell *matCellDef="let element"> {{element.age}} </td>
+                    </ng-container>
+
+                    <!-- Hobbies Column -->
+                    <ng-container matColumnDef="hobbies">
+                        <th mat-header-cell *matHeaderCellDef> hobbies </th>
+                        <td mat-cell *matCellDef="let element"> {{element.hobbies}} </td>
+                    </ng-container>
+
+                    <!-- Reason Why Column -->
+                    <ng-container matColumnDef="whyPerfectCandidate">
+                        <th mat-header-cell *matHeaderCellDef> why Perfect Candidate ? </th>
+                        <td mat-cell *matCellDef="let element"> {{element.whyPerfectCandidate}} </td>
+                    </ng-container>
+
+                    <!-- Actions Column -->
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef> Actions </th>
+                        <td mat-cell *matCellDef="let element">
+                            <button mat-raised-button color="primary" (click)="viewCandidateInfo(element)">
+                                View
+                            </button>
+                        </td>
+                    </ng-container>
+
+
+                    <!-- <th mat-header-cell *matHeaderCellDef> </th>
+                    <td mat-cell *matCellDef="let element"> {{element.actions}}
+                        <button mat-raised-button color="primary" (click)="viewCandidateInfo(element)">view</button>
+                    </td>
+                    </ng-container> -->
+                    <!-- Header and Row Definitions -->
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+
+                <mat-paginator #paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="5" showFirstLastButtons
+                    aria-label="Select page of candidates">
+                </mat-paginator>
+            </mat-card-content>
+        </mat-card>
+
+
+
+
+    </div>
+
+    <div class="details-wrapper">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Candidate Details</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="details-content" *ngIf="ready">
+                    <!-- Info Display Section -->
+                    <div class="info-section">
+                        <div class="info-item" *ngIf="this.selectedCandidateDetail()">
+                            <span class="label">Full Name: </span>
+                            <span class="value">{{this.selectedCandidateDetail()?.fullName}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">Email:</span>
+                            <span class="value">{{selectedCandidateDetail()?.email}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">Phone Number:</span>
+                            <span class="value">{{selectedCandidateDetail()?.phoneNumber}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">Age:</span>
+                            <span class="value">{{selectedCandidateDetail()?.age}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">Address:</span>
+                            <span class="value">{{selectedCandidateDetail()?.address}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">Hobbies:</span>
+                            <span class="value">{{selectedCandidateDetail()?.hobbies}}</span>
+                        </div>
+
+                        <div class="info-item" *ngIf="selectedCandidateDetail()">
+                            <span class="label">why Perfect Candidate?:</span>
+                            <span class="value">{{selectedCandidateDetail()?.whyPerfectCandidate}}</span>
+                        </div>
+
+                        <div class="no-selection" *ngIf="!selectedCandidateDetail()">
+                            <mat-icon>info</mat-icon>
+                            <p style="display: inline;">Select a candidate from the table to view details</p>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview Section -->
+                    <div class="image-section">
+                        <div class="image-container">
+                            <img [src]="this.selectedCandidateDetail()?.image" alt="Candidate Photo" class="preview-img"
+                                *ngIf="this.selectedCandidateDetail()?.image" />
+                            <div class="image-placeholder" *ngIf="!this.selectedCandidateDetail()?.image">
+                                <mat-icon>person</mat-icon>
+                                <p>No Image</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

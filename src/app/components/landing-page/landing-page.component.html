@@ -1,0 +1,48 @@
+<!-- <p>landing-page works!</p> -->
+
+<!-- <h1 id="title">Welcome to IISA (Israeli Imaginary Space Agency)</h1>
+<div class="landing">
+    <div class="content">
+
+
+
+            <button class="cta-button">( Beem me up, Scotty! )</button>
+            <button class="cta-button">( Beem me up, Scotty! )</button>>
+
+       
+    </div> <input type="email" placeholder="Enter your email …" class="email-input" /> -->
+
+<!-- 2 Buttons side-by-side -->
+<div class="landing">
+    <form class="content" *ngIf="showWelcome" #form="ngForm">
+        <!--Welcome Page -->
+        <div class="buttons">
+            <button type="button" class="btn btn-primary" (click)="onPrimary()">
+                New Candidate
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="onSecondary()">
+                Update Submission
+            </button>
+
+        </div>
+
+        <input type="email" *ngIf="!isVisible" [(ngModel)]="email" name="email" placeholder="Enter your email…"
+            class="email-input" required email #emailInput="ngModel" />
+
+        <!-- Submit button (optional – you can keep it hidden if you use the two buttons) -->
+        <button type="button" *ngIf="!isVisible" class="cta-submit" (click)="findCandidate()" [disabled]="!email">
+            Get Started (Beem me up. Scotty!)
+        </button>
+    </form>
+
+    <div *ngIf="submitted" class="success-message">
+        Thank you! We'll be in touch.
+    </div>
+
+    <div class="content" *ngIf="!showWelcome">
+        <!-- Form -->
+        <app-candidate [candidate]="candidate"></app-candidate>
+    </div>
+</div>
+
+<!-- <app-charts></app-charts> -->

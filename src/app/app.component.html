@@ -1,0 +1,42 @@
+<app-landing></app-landing>
+
+<div class="app-container" style="display: block; width: 100%; height: 100nv; background-color: gold;">
+    <!-- Side Menu -->
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="sidenav">
+      <div class="sidenav-header">
+        <h2>App Menu</h2>
+      </div>
+      
+      <nav class="sidenav-nav">
+        <a mat-button routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+          <mat-icon>home</mat-icon>
+          <span>Candidate Table</span>
+        </a>
+        
+        <a mat-button routerLink="/charts" routerLinkActive="active" class="nav-item">
+          <mat-icon>bar_chart</mat-icon>
+          <span>Charts</span>
+        </a>
+        
+        <a mat-button routerLink="/table" routerLinkActive="active" class="nav-item">
+          <mat-icon>table_chart</mat-icon>
+          <span>Table</span>
+        </a>
+      </nav>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <div class="main-content">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+<app-candidate-table *ngIf="true">
+</app-candidate-table>
+<app-candidate *ngIf="false"></app-candidate>
+</div>
+
+
+
+<!-- <router-outlet /> -->

@@ -1,0 +1,118 @@
+@import '../src/app/variables.scss';
+// @import 'mixins';
+// @import 'base';
+
+.landing {
+  min-height: 100dvh;
+  background: url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=2930&auto=format&fit=crop')
+              center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .buttons {
+    display: flex;
+    gap: $gap;               // 1.5rem between buttons
+    flex-wrap: wrap;         // safety for very narrow screens
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+
+  .btn {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border: none;
+    border-radius: $radius;
+    cursor: pointer;
+    transition: all .3s ease;
+    white-space: nowrap;
+
+    &.btn-primary {
+      background: $primary;
+      color: $text;
+
+      &:hover {
+        background: $primary-hover;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba($primary, .4);
+      }
+    }
+
+    &.btn-secondary {
+      background: $secondary;
+      color: $text;
+
+      &:hover {
+        background: $secondary-hover;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba($secondary, .4);
+      }
+    }
+
+    &:active { transform: translateY(0); }
+  }
+
+  /* ---------- INPUT ---------- */
+  .email-input {
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem;
+    background: $input-bg;
+    border: 1px solid $input-border;
+    border-radius: $radius;
+    color: $text;
+    outline: none;
+    transition: all .3s ease;
+
+    &::placeholder { color: rgba($text,.7); }
+
+    &:focus {
+      border-color: $primary;
+      background: rgba(255,255,255,.25);
+      box-shadow: 0 0 0 3px rgba($primary,.3);
+    }
+
+    @media (max-width: 640px) { font-size: 1rem; }
+  }
+
+  /* ---------- SUBMIT (optional) ---------- */
+  .cta-submit {
+    margin-top: .5rem;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    background: $primary;
+    color: $text;
+    border: none;
+    border-radius: $radius;
+    cursor: pointer;
+    transition: all .3s ease;
+
+    &:hover { background: $primary-hover; }
+    &:disabled { opacity: .6; cursor: not-allowed; }
+  }
+}
